@@ -1,6 +1,6 @@
 # FPDM: AI for hospital patient-flow prediction
 
-A hospital generates thousands of clinical reports, prescriptions and notes, but most of it lives in free-text fields no system can query. Over 18 months, a team of 12 students at Centrale Lille built a tool that reads these unstructured records, indexes them with a locally-run LLM, triages patients by criticality and predicts length of stay, for CHU de Lille and SIB, editor of the Sillage patient-record software used in 80% of French hospitals.
+A hospital generates thousands of clinical reports, prescriptions and notes, but most of it lives in free-text fields no system can query. Over 18 months, a team of 12 students at Centrale Lille built a tool that reads these unstructured records, indexes them with a locally-run LLM, triages patients by criticality and predicts length of stay, for CHU de Lille and SIB (now part of Numih France), editor of the Sillage patient-record software used in 80% of French hospitals.
 
 **This is a project showcase repository: source code is not redistributed here because it was produced with hospital and academic partners.** The figures and the two project reports (French) below document the work. Any source code that may exist in a separate team repository remains governed by that repository's owners and permissions.
 
@@ -12,7 +12,7 @@ I led the length-of-stay prediction team: turning raw clinical data into forecas
 
 ## What the system does
 
-1. **Extraction**: a local LLM (OpenHermes 2.5, Mistral 7B via llama.cpp) turns free-text medical reports into structured JSON records.
+1. **Extraction**: a local LLM (OpenHermes 2.5, Mistral 7B via llama.cpp) turns free-text medical reports into structured JSON records. Larger open models such as Llama 3 70B were also tested through an API, on synthetic text.
 2. **Prediction**: an XGBoost classifier (with PCA reduction), trained on 300,000 patients from the MIMIC-IV database, predicts length of stay in 7 categories with per-category probabilities, benchmarked against a TensorFlow recurrent network at equal overall accuracy.
 3. **Triage**: rule-based and AI-assisted triage of incoming patients, plus an API and interface for hospital staff.
 
@@ -45,4 +45,4 @@ The reports and figures are shared for portfolio and academic-review purposes. C
 
 ## Team and context
 
-A Centrale Lille group project (2023 to 2025, 12 students) with CHU de Lille and SIB. Data: MIMIC-IV under the PhysioNet credentialed data use agreement; no patient data is included in this repository. More on my [portfolio](https://ugo-roccamatisi.github.io).
+A Centrale Lille group project (2023 to 2025, 12 students) with CHU de Lille and SIB (now part of Numih France). Data: MIMIC-IV under the PhysioNet credentialed data use agreement; no patient data is included in this repository. More on my [portfolio](https://ugo-roccamatisi.github.io).
